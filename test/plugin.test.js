@@ -44,12 +44,13 @@ function withEnv(env, fn) {
   }
 }
 
-const EXPECTED_TEXT = `21YunBox China Optimizer helps you run this site in mainland China without leaving Netlify. Whatever makes a site fast in mainland China happens inside the country, and serving from inside the country is what needs the ICP filing. We handle the filing, and the 21YunBox Optimizer, an overlay on your existing site, keeps what already loads well on its direct path and delivers only the slow, unstable or blocked resources over our compliant network.
-
-Get started:
-https://www.21cloudbox.com/get-started?utm_source=netlify&utm_medium=partner&utm_campaign=deploy-summary
-
-Good to know: a person from our team replies within 24 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.`
+// copy-en.md B1a word for word. Netlify renders it as Markdown: the link sits in <…> so it's
+// clickable, and "Get started:" ends in a hard break (two spaces) so the link keeps its own line.
+const EXPECTED_TEXT = [
+  '21YunBox China Optimizer helps you run this site in mainland China without leaving Netlify. Whatever makes a site fast in mainland China happens inside the country, and serving from inside the country is what needs the ICP filing. We handle the filing, and the 21YunBox Optimizer, an overlay on your existing site, keeps what already loads well on its direct path and delivers only the slow, unstable or blocked resources over our compliant network.',
+  'Get started:  \n<https://www.21cloudbox.com/get-started?utm_source=netlify&utm_medium=partner&utm_campaign=deploy-summary>',
+  "Good to know: a person from our team replies within 24 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
+].join('\n\n')
 
 test('production deploy: one item, copy-en.md B1a word for word', () => {
   const f = fakeUtils()
@@ -68,6 +69,14 @@ test('deploy previews and branch deploys show nothing by default', () => {
     const f = fakeUtils()
     withEnv({ CONTEXT: context, YB_CHINA_OPTIMIZER_CONTEXTS: undefined }, () => plugin.onSuccess({ utils: f.utils }))
     assert.strictEqual(f.shown.length, 0, context)
+  }
+})
+
+test('Markdown shape: every URL is a <…> link, every line break inside a paragraph is a hard break', () => {
+  const { text } = require('../src/messages').getStartedItem()
+  assert.doesNotMatch(text.replace(/<https:\/\/[^>\s]+>/g, ''), /https?:\/\//, 'a bare URL renders as plain text')
+  for (const para of text.split('\n\n')) {
+    for (const line of para.split('\n').slice(0, -1)) assert.ok(line.endsWith('  '), `soft break: ${line}`)
   }
 })
 

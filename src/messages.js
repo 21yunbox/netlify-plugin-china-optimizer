@@ -1,15 +1,24 @@
 // Deploy summary copy for 21YunBox China Optimizer.
 //
 // Source of truth: 21cloudbox-astro research/drafts/netlify-plugin-relaunch/copy-en.md
-// (B1a for 1.0.0). Change the copy there first, then here. Netlify's docs don't say whether
-// the details render Markdown, so this is plain text with bare links: one paragraph per line,
-// a blank line between paragraphs.
+// (B1a for 1.0.0). Change the copy there first, then here.
+//
+// Netlify renders the details as Markdown (checked in the December 8, 2026 playtest): a bare URL
+// stays plain text, and a single line break joins the two lines. So the words are the copy's and
+// only the formatting is Markdown: a link goes in <…> (it reads the same, and it's clickable), a
+// line break inside a paragraph is a hard break (two spaces before the newline, invisible in the
+// plain-text output of a local `netlify build`), and a blank line separates paragraphs.
 'use strict'
 
 const TITLE = '21YunBox China Optimizer'
 
 const GET_STARTED_URL =
   'https://www.21cloudbox.com/get-started?utm_source=netlify&utm_medium=partner&utm_campaign=deploy-summary'
+
+/** A clickable link in Netlify's deploy summary that reads as the bare URL. */
+const link = (url) => `<${url}>`
+/** A line break inside a paragraph (Markdown hard break). */
+const BR = '  \n'
 
 const OVERLAY =
   '21YunBox China Optimizer helps you run this site in mainland China without leaving Netlify. ' +
@@ -31,8 +40,8 @@ function getStartedItem() {
   return {
     title: TITLE,
     summary: 'Run this site in mainland China with 21YunBox China Optimizer.',
-    text: [OVERLAY, `Get started:\n${GET_STARTED_URL}`, GOOD_TO_KNOW].join('\n\n'),
+    text: [OVERLAY, `Get started:${BR}${link(GET_STARTED_URL)}`, GOOD_TO_KNOW].join('\n\n'),
   }
 }
 
-module.exports = { TITLE, GET_STARTED_URL, OVERLAY, GOOD_TO_KNOW, PLUGIN_ERROR, getStartedItem }
+module.exports = { TITLE, GET_STARTED_URL, OVERLAY, GOOD_TO_KNOW, PLUGIN_ERROR, link, BR, getStartedItem }
