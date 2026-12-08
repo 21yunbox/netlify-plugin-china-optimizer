@@ -14,7 +14,7 @@ const TIMEOUT_MS = 3000
 
 /**
  * @param {object} o
- * @param {string} o.siteId
+ * @param {string|null} o.siteId
  * @param {string} o.version
  * @param {string} [o.apiUrl]     only for testing against a local or staging 21app
  * @param {number} [o.timeoutMs]

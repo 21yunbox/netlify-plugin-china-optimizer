@@ -1,0 +1,11 @@
+{
+  "extends": ["@tsconfig/recommended/tsconfig.json", "@tsconfig/node18/tsconfig.json"],
+  "compilerOptions": {
+    "noEmit": true,
+    "sourceMap": true,
+    "verbatimModuleSyntax": true,
+    "allowJs": true,
+    "checkJs": false
+  },
+  "exclude": ["dist/", "src/ui/", "test/", ".ntli/"]
+}

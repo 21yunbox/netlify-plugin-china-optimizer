@@ -71,7 +71,7 @@ function startedText({ status, requested, host }) {
  * @param {object} o
  * @param {'npm'|'extension'} o.surface
  * @param {boolean} [o.offline]       YB_CHINA_OPTIMIZER_OFFLINE
- * @param {{ok: boolean, data?: object}} [o.lookup]  lookup.js result
+ * @param {{ok: boolean, data?: any, error?: string}|null} [o.lookup]  lookup.js result
  * @param {string|null} [o.siteId]
  * @param {string|null} [o.host]      primary domain (from URL)
  * @returns {{title: string, summary: string, text?: string}}

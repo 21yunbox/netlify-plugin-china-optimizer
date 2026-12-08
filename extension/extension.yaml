@@ -1,0 +1,13 @@
+config:
+  slug: 21yunbox-china-optimizer
+  name: 21YunBox China Optimizer
+  description: "Run your Netlify site in mainland China. Get started from any project: we handle the ICP filing, then the 21YunBox Optimizer delivers it."
+  # The build event handler shares ../src (CommonJS, also the npm package) and the SDK bundles to ESM:
+  # the shim gives that code a working require().
+  use_cjs_shims: true
+  ui:
+    surfaces:
+      # Configuration tab right after installing: the Get started guide and the team's projects (copy-en.md A5.0, A5.3)
+      - extension-team-configuration
+      # Each project's top-level "China Optimizer" item: the form, then the status (A5.1, A5.2)
+      - extension-top-level-site-configuration

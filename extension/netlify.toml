@@ -1,0 +1,16 @@
+# The extension's own Netlify project (21YunBox's team), not a customer's site.
+# Environment variables to set on that project (never on a customer's site):
+#   CONNECT_EXTENSION_KEY  one of 21app's CONNECT_EXTENSION_KEYS
+#   CONNECT_API_BASE       optional, defaults to https://app.21cloudbox.com
+[build]
+command = "netlify-extension build"
+publish = ".ntli/site/static"
+
+[dev]
+command = "netlify-extension dev"
+
+[functions]
+directory = "src/endpoints"
+
+[[plugins]]
+package = "@netlify/netlify-plugin-netlify-extension"
