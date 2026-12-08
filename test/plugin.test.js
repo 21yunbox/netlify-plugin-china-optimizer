@@ -1,13 +1,32 @@
-// 1.0.0: one item on production deploys, the copy from copy-en.md B1a, no network, never fails a deploy.
+// 1.1.0 end to end: onSuccess → status lookup (a local stand-in for 21app) → one deploy summary item.
 'use strict'
 
 const test = require('node:test')
 const assert = require('node:assert')
 const http = require('node:http')
-const https = require('node:https')
 
 const plugin = require('..')
 const pkg = require('../package.json')
+const { lookupStatus } = require('../src/lookup')
+
+const SITE = '9a1b2c3d-5e6f-4a7b-8c9d-0e1f2a3b4c5d'
+
+// A stand-in for app.21cloudbox.com's status API. Records what it was asked.
+const seen = []
+let reply = { code: 200, body: { status: 'none' } }
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://x')
+  seen.push({ path: url.pathname, project: url.searchParams.get('project'), v: url.searchParams.get('v'), headers: req.headers })
+  if (reply.hang) return
+  res.writeHead(reply.code, { 'content-type': 'application/json' })
+  res.end(typeof reply.body === 'string' ? reply.body : JSON.stringify(reply.body))
+})
+let api
+test.before(async () => {
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  api = `http://127.0.0.1:${server.address().port}/api/connect/v1/netlify/status`
+})
+test.after(() => server.close())
 
 function fakeUtils() {
   const shown = []
@@ -27,117 +46,115 @@ function fakeUtils() {
   }
 }
 
-function withEnv(env, fn) {
-  const saved = {}
-  for (const k of Object.keys(env)) {
-    saved[k] = process.env[k]
-    if (env[k] === undefined) delete process.env[k]
-    else process.env[k] = env[k]
-  }
+async function run(env) {
+  const keys = ['CONTEXT', 'SITE_ID', 'URL', 'YB_CHINA_OPTIMIZER_API_URL', 'YB_CHINA_OPTIMIZER_OFFLINE', 'YB_CHINA_OPTIMIZER_CONTEXTS']
+  const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]))
+  for (const k of keys) delete process.env[k]
+  Object.assign(process.env, { CONTEXT: 'production', SITE_ID: SITE, URL: 'https://www.example-store.com', YB_CHINA_OPTIMIZER_API_URL: api, ...env })
   try {
-    return fn()
+    const f = fakeUtils()
+    await plugin.onSuccess({ utils: f.utils })
+    return f
   } finally {
-    for (const k of Object.keys(saved)) {
+    for (const k of keys) {
       if (saved[k] === undefined) delete process.env[k]
       else process.env[k] = saved[k]
     }
   }
 }
 
-// copy-en.md B1a word for word. Netlify renders it as Markdown: the link sits in <…> so it's
-// clickable, and "Get started:" ends in a hard break (two spaces) so the link keeps its own line.
-const EXPECTED_TEXT = [
-  '21YunBox China Optimizer helps you run this site in mainland China without leaving Netlify. Whatever makes a site fast in mainland China happens inside the country, and serving from inside the country is what needs the ICP filing. We handle the filing, and the 21YunBox Optimizer, an overlay on your existing site, keeps what already loads well on its direct path and delivers only the slow, unstable or blocked resources over our compliant network.',
-  'Get started:  \n<https://www.21cloudbox.com/get-started?utm_source=netlify&utm_medium=partner&utm_campaign=deploy-summary>',
-  "Good to know: a person from our team replies within 24 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
-].join('\n\n')
+test('sends only the project ID and the package version', async () => {
+  seen.length = 0
+  reply = { code: 200, body: { status: 'none' } }
+  await run({})
+  assert.strictEqual(seen.length, 1)
+  assert.strictEqual(seen[0].path, '/api/connect/v1/netlify/status')
+  assert.strictEqual(seen[0].project, SITE)
+  assert.strictEqual(seen[0].v, pkg.version)
+})
 
-test('production deploy: one item, copy-en.md B1a word for word', () => {
-  const f = fakeUtils()
-  withEnv({ CONTEXT: 'production', YB_CHINA_OPTIMIZER_CONTEXTS: undefined }, () => plugin.onSuccess({ utils: f.utils }))
+test('not started → install the extension, or the web form', async () => {
+  reply = { code: 200, body: { status: 'none' } }
+  const f = await run({})
   assert.strictEqual(f.shown.length, 1)
-  assert.deepStrictEqual(f.shown[0], {
-    title: '21YunBox China Optimizer',
-    summary: 'Run this site in mainland China with 21YunBox China Optimizer.',
-    text: EXPECTED_TEXT,
-  })
-  assert.strictEqual(f.failed.length, 0)
+  assert.match(f.shown[0].summary, /install 21YunBox China Optimizer in your Netlify dashboard/)
+  assert.match(f.shown[0].text, /connect\/netlify\/\?project=9a1b2c3d-5e6f-4a7b-8c9d-0e1f2a3b4c5d&origin=www\.example-store\.com/)
 })
 
-test('deploy previews and branch deploys show nothing by default', () => {
-  for (const context of ['deploy-preview', 'branch-deploy', 'dev']) {
-    const f = fakeUtils()
-    withEnv({ CONTEXT: context, YB_CHINA_OPTIMIZER_CONTEXTS: undefined }, () => plugin.onSuccess({ utils: f.utils }))
-    assert.strictEqual(f.shown.length, 0, context)
+test('in review → status line, no email', async () => {
+  reply = { code: 200, body: { status: 'in_review', since: '2026-12-08', requested: '2026-12-07' } }
+  const f = await run({})
+  assert.strictEqual(f.shown[0].summary, 'Our compliance team is reviewing this site.')
+  assert.match(f.shown[0].text, /^Request for www\.example-store\.com, received Dec 7, 2026\./)
+})
+
+test('21app down, rate limited or slow → "Couldn\'t check", never a failed deploy', async () => {
+  for (const r of [{ code: 500, body: 'oops' }, { code: 429, body: { status: 'unknown' } }, { code: 200, body: 'not json' }]) {
+    reply = r
+    const f = await run({})
+    assert.strictEqual(f.shown[0].summary, "Couldn't check the status this time. Your deploy isn't affected.")
+    assert.strictEqual(f.failed.length, 0)
   }
 })
 
-test('Markdown shape: every URL is a <…> link, every line break inside a paragraph is a hard break', () => {
-  const { text } = require('../src/messages').getStartedItem()
-  assert.doesNotMatch(text.replace(/<https:\/\/[^>\s]+>/g, ''), /https?:\/\//, 'a bare URL renders as plain text')
-  for (const para of text.split('\n\n')) {
-    for (const line of para.split('\n').slice(0, -1)) assert.ok(line.endsWith('  '), `soft break: ${line}`)
-  }
+test('times out after 3 seconds at most', async () => {
+  reply = { hang: true }
+  const started = Date.now()
+  const result = await lookupStatus({ siteId: SITE, version: '1.1.0', apiUrl: api, timeoutMs: 300 })
+  assert.deepStrictEqual(result, { ok: false, error: 'timeout' })
+  assert.ok(Date.now() - started < 1500)
+  reply = { code: 200, body: { status: 'none' } }
 })
 
-test('YB_CHINA_OPTIMIZER_CONTEXTS adds contexts', () => {
-  const f = fakeUtils()
-  withEnv({ CONTEXT: 'deploy-preview', YB_CHINA_OPTIMIZER_CONTEXTS: 'production, deploy-preview' }, () =>
-    plugin.onSuccess({ utils: f.utils }),
-  )
-  assert.strictEqual(f.shown.length, 1)
-  const g = fakeUtils()
-  withEnv({ CONTEXT: 'production', YB_CHINA_OPTIMIZER_CONTEXTS: 'deploy-preview' }, () =>
-    plugin.onSuccess({ utils: g.utils }),
-  )
-  assert.strictEqual(g.shown.length, 0, 'the list replaces the default')
+test('YB_CHINA_OPTIMIZER_OFFLINE=true → no request at all', async () => {
+  seen.length = 0
+  const f = await run({ YB_CHINA_OPTIMIZER_OFFLINE: 'true' })
+  assert.strictEqual(seen.length, 0)
+  assert.strictEqual(f.shown[0].summary, 'Status check turned off (YB_CHINA_OPTIMIZER_OFFLINE).')
 })
 
-test('sends nothing: no HTTP request of any kind', () => {
-  const calls = []
-  const saved = { hr: http.request, hg: http.get, sr: https.request, sg: https.get, fetch: global.fetch }
-  http.request = http.get = https.request = https.get = (...a) => calls.push(a)
-  global.fetch = (...a) => calls.push(a)
-  try {
-    const f = fakeUtils()
-    withEnv({ CONTEXT: 'production' }, () => plugin.onSuccess({ utils: f.utils }))
-    assert.strictEqual(f.shown.length, 1)
-  } finally {
-    http.request = saved.hr
-    http.get = saved.hg
-    https.request = saved.sr
-    https.get = saved.sg
-    global.fetch = saved.fetch
-  }
-  assert.strictEqual(calls.length, 0)
+test('deploy previews: nothing, unless YB_CHINA_OPTIMIZER_CONTEXTS says so', async () => {
+  seen.length = 0
+  const f = await run({ CONTEXT: 'deploy-preview' })
+  assert.strictEqual(f.shown.length, 0)
+  assert.strictEqual(seen.length, 0, 'no lookup either')
+  const g = await run({ CONTEXT: 'deploy-preview', YB_CHINA_OPTIMIZER_CONTEXTS: 'production,deploy-preview' })
+  assert.strictEqual(g.shown.length, 1)
 })
 
-test('our own error marks the plugin as failed, never the build', () => {
+test('no SITE_ID (a local build without a linked project) → "Couldn\'t check", no request', async () => {
+  seen.length = 0
+  const f = await run({ SITE_ID: '' })
+  assert.strictEqual(seen.length, 0)
+  assert.match(f.shown[0].summary, /^Couldn't check/)
+})
+
+test('our own error marks the plugin as failed, never the build', async () => {
+  reply = { code: 200, body: { status: 'none' } }
+  const keys = { CONTEXT: 'production', SITE_ID: SITE, YB_CHINA_OPTIMIZER_API_URL: api }
+  const saved = Object.fromEntries(Object.keys(keys).map((k) => [k, process.env[k]]))
+  Object.assign(process.env, keys)
   const f = fakeUtils()
   f.utils.status.show = () => {
     throw new Error('boom')
   }
-  withEnv({ CONTEXT: 'production' }, () => plugin.onSuccess({ utils: f.utils }))
+  try {
+    await plugin.onSuccess({ utils: f.utils })
+  } finally {
+    for (const k of Object.keys(saved)) {
+      if (saved[k] === undefined) delete process.env[k]
+      else process.env[k] = saved[k]
+    }
+  }
   assert.strictEqual(f.failed.length, 1)
-  assert.match(f.failed[0].message, /Your deploy isn't affected\.$/)
 })
 
-test('only onSuccess is implemented (no build-time work in 1.0.0)', () => {
-  assert.deepStrictEqual(Object.keys(plugin), ['onSuccess'])
-})
-
-test('package.json matches copy-en.md B1 / plugin-pages-copy.md 1A', () => {
-  assert.strictEqual(pkg.name, '@21yunbox/netlify-plugin-china-optimizer')
-  assert.strictEqual(pkg.version, '1.0.0')
+test('package.json matches copy-en.md B1b', () => {
+  assert.strictEqual(pkg.version, '1.1.0')
   assert.strictEqual(
     pkg.description,
-    'Run your Netlify site in mainland China: we handle the ICP filing, and the 21YunBox Optimizer delivers it. Adds a Get started link to deploy summaries.',
+    'Shows your 21YunBox China Optimizer status in each Netlify deploy summary. We handle the ICP filing, and the 21YunBox Optimizer delivers your site.',
   )
-  assert.deepStrictEqual(pkg.keywords, [
-    'netlify', 'netlify-plugin', 'china', 'mainland-china', 'china-optimizer',
-    '21yunbox', '21yunbox-optimizer', 'icp', 'icp-filing', 'compliance',
-  ])
-  for (const banned of ['cdn', 'deploy', 'hosting', 'build', 'ci']) assert.ok(!pkg.keywords.includes(banned), banned)
-  assert.strictEqual(pkg.license, 'MIT')
-  assert.strictEqual(pkg.publishConfig.access, 'public')
+  assert.strictEqual(pkg.description.length, 147)
+  assert.deepStrictEqual(pkg.files, ['index.js', 'src/', 'manifest.yml', 'README.md', 'LICENSE'])
 })

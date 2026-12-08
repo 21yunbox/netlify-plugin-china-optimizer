@@ -1,6 +1,8 @@
 # 21YunBox China Optimizer for Netlify
 
-Run your existing Netlify site in mainland China. Your site stays on Netlify.
+Run your existing Netlify site in mainland China, and see where things stand in every deploy summary. Your site stays on Netlify.
+
+**Easiest: start inside Netlify.** Install the [21YunBox China Optimizer extension](https://www.netlify.com/integrations/21yunbox/china-optimizer/), open your project, select **China Optimizer**, then **Get started**. Use this package if you manage Netlify in `netlify.toml`.
 
 ![How the 21YunBox Optimizer routes each resource for visitors in mainland China](https://www.21cloudbox.com/assets/website-performance-optimizer-flow.svg)
 
@@ -13,13 +15,13 @@ Mainland China asks two things of a website: permission to operate there, which 
 
 ## Get started
 
-https://www.21cloudbox.com/get-started?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme
+Get started in Netlify with the extension, or on the web if you can't install extensions: https://app.21cloudbox.com/connect/netlify/?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme
 
 What to expect: someone from our team gets back to you within 24 hours. The ICP filing needs a legal entity in mainland China, and we handle it with you; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
 
 ## What this package does
 
-It adds one item to each production deploy summary, with the same Get started link. It sends nothing to 21YunBox and never fails a deploy.
+Once you've started, each production deploy summary shows where things stand: Request received, In review, We've contacted you, ICP filing and setup, or Live in mainland China. To look it up, it sends only your Netlify project ID and the package version. It never fails a deploy.
 
 ```toml
 [[plugins]]
@@ -35,5 +37,22 @@ To show it on other deploy contexts too, set `YB_CHINA_OPTIMIZER_CONTEXTS`, for 
 PIPL, MLPS and data-export obligations stay with your organization as the site operator. Please confirm them with your legal team.
 
 Using `@21yunbox/netlify-plugin-21yunbox-deploy-to-china-cdn`? This package replaces it. Please remove the old one.
+
+## Reference
+
+| Variable | Default | What it does |
+|---|---|---|
+| `YB_CHINA_OPTIMIZER_CONTEXTS` | `production` | Deploy contexts that show the status, comma-separated, for example `production,deploy-preview`. |
+| `YB_CHINA_OPTIMIZER_OFFLINE` | `false` | Set to `true` to skip the status lookup. The item then only shows the Get started link. |
+
+| Status | What it means |
+|---|---|
+| Not started | Nothing started for this project yet. Open the item for the Get started link. |
+| Request received | We have your request. A person from our team will review it and reply within 24 hours. |
+| In review | Our compliance team is reviewing your site. |
+| We've contacted you | Check your inbox for our email about the ICP filing and the Optimizer setup. |
+| ICP filing and setup in progress | We're working through both with your team. |
+| Live in mainland China | The Optimizer delivers your site to visitors in mainland China. |
+| Closed | This request is closed. Contact us to start again. |
 
 [Contact us](https://www.21cloudbox.com/contact.html) · [Issues](https://github.com/21yunbox/netlify-plugin-china-optimizer/issues) · MIT
