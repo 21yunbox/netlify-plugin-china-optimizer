@@ -48,9 +48,9 @@ test('not started, npm 1.1.0: the extension first, the web form as the fallback 
   const item = s.itemFor({ surface: 'npm', lookup: ok({ status: 'none' }), siteId: SITE, host: HOST })
   assert.strictEqual(item.summary, 'Run this site in mainland China: install 21YunBox China Optimizer in your Netlify dashboard and select Get started.')
   assert.ok(item.text.includes(
-    'Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: https://app.netlify.com/extensions/21yunbox-china-optimizer\n' +
-    "Can't install extensions on your team? Get started on the web:\n" +
-    `https://app.21cloudbox.com/connect/netlify/?project=${SITE}&origin=www.example-store.com`,
+    'Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: <https://app.netlify.com/extensions/21yunbox-china-optimizer>  \n' +
+    "Can't install extensions on your team? Get started on the web:  \n" +
+    `<https://app.21cloudbox.com/connect/netlify/?project=${SITE}&origin=www.example-store.com>`,
   ))
   assert.ok(item.text.startsWith(m.OVERLAY))
   assert.ok(item.text.endsWith(m.GOOD_TO_KNOW))
@@ -59,14 +59,14 @@ test('not started, npm 1.1.0: the extension first, the web form as the fallback 
 test('after getting started: status only, never the email (A6 details)', () => {
   const item = s.itemFor({ surface: 'npm', lookup: ok({ status: 'received', since: '2026-12-07', requested: '2026-12-07' }), siteId: SITE, host: HOST })
   assert.strictEqual(item.text, [
-    'Request for www.example-store.com, received Dec 7, 2026.\nStatus: Request received. Our compliance team will review this site and contact you.',
-    'Updates go to the contact email on file. Follow progress:\nhttps://app.21cloudbox.com/connect/ (sign in with that email)',
-    'Not you, or need to change something? https://www.21cloudbox.com/contact.html',
+    'Request for www.example-store.com, received Dec 7, 2026.  \nStatus: Request received. Our compliance team will review this site and contact you.',
+    'Updates go to the contact email on file. Follow progress:  \n<https://app.21cloudbox.com/connect/> (sign in with that email)',
+    'Not you, or need to change something? <https://www.21cloudbox.com/contact.html>',
   ].join('\n\n'))
   assert.doesNotMatch(item.text + item.summary, /@/)
 
   const later = s.itemFor({ surface: 'extension', lookup: ok({ status: 'contacted', since: '2026-12-09', requested: '2026-12-07' }), siteId: SITE, host: HOST })
-  assert.ok(later.text.startsWith('Request for www.example-store.com, received Dec 7, 2026.\nStatus: We\'ve contacted you about the ICP filing'))
+  assert.ok(later.text.startsWith('Request for www.example-store.com, received Dec 7, 2026.  \nStatus: We\'ve contacted you about the ICP filing'))
 })
 
 test('lookup failed or timed out (A6)', () => {
@@ -106,4 +106,24 @@ test('copy rules: no proxy, no apply/activate, no prices in anything we show', (
     m.getStartedItem(),
   ].map((i) => `${i.summary}\n${i.text || ''}`).join('\n').toLowerCase()
   for (const banned of ['proxy', 'activate', 'apply', 'hosting', ' cdn', '$']) assert.ok(!all.includes(banned), banned)
+})
+
+test('Markdown shape (Netlify renders the details as Markdown): URLs are <…> links, in-paragraph breaks are hard breaks', () => {
+  const lookups = [
+    ok({ status: 'none' }),
+    ...['received', 'in_review', 'contacted', 'setup', 'live', 'closed', 'brand_new_status'].map((status) =>
+      ok({ status, since: '2026-12-08', requested: '2026-12-07' })),
+    { ok: false, error: 'timeout' },
+  ]
+  const items = []
+  for (const surface of ['npm', 'extension']) {
+    for (const lookup of lookups) items.push(s.itemFor({ surface, lookup, siteId: SITE, host: HOST }))
+    items.push(s.itemFor({ surface, offline: true, siteId: SITE, host: HOST }))
+  }
+  for (const { text = '' } of items) { // lookup failed has a summary line only
+    assert.doesNotMatch(text.replace(/<https:\/\/[^>\s]+>/g, ''), /https?:\/\//, `bare URL in: ${text}`)
+    for (const para of text.split('\n\n')) {
+      for (const line of para.split('\n').slice(0, -1)) assert.ok(line.endsWith('  '), `soft break: ${line}`)
+    }
+  }
 })

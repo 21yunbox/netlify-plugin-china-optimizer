@@ -50,8 +50,8 @@ function notStartedText(surface, { siteId, host }) {
   const toGetStarted =
     surface === 'extension'
       ? m.TO_GET_STARTED_EXTENSION
-      : `Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: ${m.EXTENSION_URL}\n` +
-        `Can't install extensions on your team? Get started on the web:\n${webFormUrl({ siteId, host })}`
+      : `Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: ${m.link(m.EXTENSION_URL)}${m.BR}` +
+        `Can't install extensions on your team? Get started on the web:${m.BR}${m.link(webFormUrl({ siteId, host }))}`
   return [m.OVERLAY, toGetStarted, m.GOOD_TO_KNOW].join('\n\n')
 }
 
@@ -59,11 +59,11 @@ function startedText({ status, requested, host }) {
   const date = shortDate(requested)
   const site = host || 'this site'
   const first = date ? `Request for ${site}, received ${date}.` : `Request for ${site}.`
-  const lines = KNOWN_STATUSES.includes(status) ? `${first}\nStatus: ${statusSummary(status, requested, { withDate: false })}` : first
+  const lines = KNOWN_STATUSES.includes(status) ? `${first}${m.BR}Status: ${statusSummary(status, requested, { withDate: false })}` : first
   return [
     lines,
-    `Updates go to the contact email on file. Follow progress:\n${m.FOLLOW_URL} (sign in with that email)`,
-    `Not you, or need to change something? ${m.CONTACT_URL}`,
+    `Updates go to the contact email on file. Follow progress:${m.BR}${m.link(m.FOLLOW_URL)} (sign in with that email)`,
+    `Not you, or need to change something? ${m.link(m.CONTACT_URL)}`,
   ].join('\n\n')
 }
 
