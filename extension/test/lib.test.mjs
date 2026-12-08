@@ -7,6 +7,7 @@ import http from "node:http";
 import { normalizeOrigin, normalizeEmail, isFreeSubdomain, primaryDomain } from "../src/lib/validate.ts";
 import { FORM, STATUS, GUIDE, badgeFor, shortDate, isStatus, currentGuideStep } from "../src/lib/copy.ts";
 import { startRequest, lookupProjects, ConnectApiError } from "../src/lib/connect-api.ts";
+import { projectScreenUrl } from "../src/lib/links.ts";
 
 test("origin domain: the same normalization as 21app", () => {
   assert.strictEqual(normalizeOrigin("https://WWW.Example-Store.com:8443/shop?a=1"), "www.example-store.com");
@@ -112,4 +113,14 @@ test("the Configuration tab looks up the team's projects in one call", async () 
   assert.deepStrictEqual(projects, { "p-1": { status: "in_review" } });
   assert.deepStrictEqual(seen.at(-1).body, { team_id: "t-1", project_ids: ["p-1", "p-2"] });
   assert.deepStrictEqual(await lookupProjects("t-1", []), {});
+});
+
+test("Open goes to the project's China Optimizer screen in the Netlify app, as an absolute URL", () => {
+  // A relative path resolved against the extension's own *.netlify.app origin: "Page not found"
+  // (December 8, 2026 private install). The path itself was confirmed there.
+  assert.strictEqual(
+    projectScreenUrl("yb-china-optimizer-playtest", "crggr55u-21yunbox-china-optimizer"),
+    "https://app.netlify.com/projects/yb-china-optimizer-playtest/extensions/crggr55u-21yunbox-china-optimizer",
+  );
+  assert.strictEqual(projectScreenUrl("a b", "x/y"), "https://app.netlify.com/projects/a%20b/extensions/x%2Fy");
 });

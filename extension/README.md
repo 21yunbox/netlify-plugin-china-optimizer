@@ -52,8 +52,8 @@ Order from spec §11, steps 10–12:
    - permission scopes: **Projects (read) only**, no environment variables, no users (A1)
    - the Configuration tab opens on the Get started guide right after installing
    - **Open** in the project list goes to that project's China Optimizer screen
-     (`projectScreenPath` in `GetStartedGuide.tsx` guesses `/projects/<name>/extensions/<slug>`;
-     Netlify doesn't document it)
+     (`projectScreenUrl` in `src/lib/links.ts`: `https://app.netlify.com/projects/<name>/extensions/<slug>`,
+     confirmed on the December 8, 2026 private install; it must stay absolute, see the comment there)
    - the form, the confirmation email, the status after a 21app admin change, and the deploy summary
    - take the two screenshots `details.md` uses and add them as `assets/china-optimizer-screen.png`
      and `assets/deploy-summary-status.png` (real Netlify screens, not the mockups)

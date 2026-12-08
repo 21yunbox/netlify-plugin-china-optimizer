@@ -12,16 +12,9 @@ import {
 import { useNetlifySDK } from "@netlify/sdk/ui/react";
 import { useState } from "react";
 import { CONTACT_URL, GUIDE, currentGuideStep } from "../../lib/copy.js";
+import { projectScreenUrl } from "../../lib/links.js";
 import { Braced } from "../components/Rich.jsx";
 import { trpc } from "../trpc.js";
-
-/**
- * Where a project's China Optimizer screen lives in the Netlify app.
- * Netlify doesn't document this path; check it on the private install before publishing.
- */
-export function projectScreenPath(projectName: string, extensionSlug: string): string {
-  return `/projects/${encodeURIComponent(projectName)}/extensions/${encodeURIComponent(extensionSlug)}`;
-}
 
 export const GetStartedGuide = () => {
   const sdk = useNetlifySDK();
@@ -93,7 +86,7 @@ export const GetStartedGuide = () => {
                   <Table.D>{p.domain}</Table.D>
                   <Table.D>{p.request ? p.request.status_label : statusesAvailable ? GUIDE.notStarted : "—"}</Table.D>
                   <Table.D>
-                    <Link internal external={false} href={projectScreenPath(p.name, sdk.extension.slug)}>
+                    <Link href={projectScreenUrl(p.name, sdk.extension.slug)}>
                       {p.request ? GUIDE.viewStatus : GUIDE.open}
                     </Link>
                   </Table.D>
