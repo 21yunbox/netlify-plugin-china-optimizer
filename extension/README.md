@@ -55,8 +55,9 @@ Order from spec §11, steps 10–12:
      (`projectScreenUrl` in `src/lib/links.ts`: `https://app.netlify.com/projects/<name>/extensions/<slug>`,
      confirmed on the December 8, 2026 private install; it must stay absolute, see the comment there)
    - the form, the confirmation email, the status after a 21app admin change, and the deploy summary
-   - take the two screenshots `details.md` uses and add them as `assets/china-optimizer-screen.png`
-     and `assets/deploy-summary-status.png` (real Netlify screens, not the mockups)
+   - the two screenshots `details.md` uses live in `src/ui/public/assets/` (Vite copies them to
+     `ui/assets/`): real Netlify screens from the December 8, 2026 private install, with no contact
+     email in them. Retake them if the screens change.
 4. Switch to **public unlisted**. From then on anyone with the link can install it, without Netlify's review.
    Public can't go back to private, and can't be deleted.
 5. Put the address Netlify gives (`https://app.netlify.com/extensions/<slug>`) into 21app's
