@@ -67,6 +67,7 @@ Order from spec §11, steps 10–12:
    For a partner badge or a clean slug, contact Netlify's technology partner program first.
    Listed can't go back to unlisted.
 
-The repository moved to `21yunbox/netlify-plugin-china-optimizer` on December 8, 2026. Netlify's
-project still shows the old `tobyglei/…` path (GitHub redirects it, and builds work); Netlify can't
-relink it from a Netlify user whose GitHub identity is only a collaborator on another personal account.
+The repository moved to `21yunbox/netlify-plugin-china-optimizer` on December 8, 2026. The Netlify
+GitHub App is installed on the 21yunbox account for this repository only, and the Netlify project
+picked up the move on the next push (no relinking needed: Netlify's "Link to a different repository"
+can't list another personal account's repositories for a collaborator anyway).
