@@ -1,5 +1,7 @@
 config:
-  slug: 21yunbox-china-optimizer
+  # The slug Netlify gave when the extension was published (the nanoid prefix is permanent).
+  # Netlify's publish docs: copy it here from Manage → Details after creating the extension.
+  slug: crggr55u-21yunbox-china-optimizer
   name: 21YunBox China Optimizer
   description: "Run your Netlify site in mainland China. Get started from any project: we handle the ICP filing, then the 21YunBox Optimizer delivers it."
   # The build event handler shares ../src (CommonJS, also the npm package) and the SDK bundles to ESM:
