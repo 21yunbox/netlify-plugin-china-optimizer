@@ -58,7 +58,15 @@ Order from spec §11, steps 10–12:
    - the two screenshots `details.md` uses live in `assets/` (Netlify's documented place; the SDK
      build copies it to `ui/assets/`): real Netlify screens from the December 8, 2026 private install,
      with no contact email in them. Retake them if the screens change.
-4. Switch to **public unlisted**. From then on anyone with the link can install it, without Netlify's review.
+4. Switch to **public unlisted** (done December 8, 2026; Toby accepted Netlify's Developer Agreement).
+   From then on anyone with the link can install it, without Netlify's review.
    Public can't go back to private, and can't be deleted.
-5. Put the address Netlify gives (`https://app.netlify.com/extensions/<slug>`) into 21app's
-   `CONNECT_NETLIFY_EXTENSION_URL` and into `../src/messages.js` (`EXTENSION_URL`) before npm 1.1.0.
+5. Put the address Netlify gives into 21app's `CONNECT_NETLIFY_EXTENSION_URL` and into
+   `../src/messages.js` (`EXTENSION_URL`) before npm 1.1.0: https://app.netlify.com/extensions/crggr55u-21yunbox-china-optimizer
+6. Optional: **Submit for listing in the extensions directory** (Manage → Visibility; Netlify reviews it).
+   For a partner badge or a clean slug, contact Netlify's technology partner program first.
+   Listed can't go back to unlisted.
+
+The repository moved to `21yunbox/netlify-plugin-china-optimizer` on December 8, 2026. Netlify's
+project still shows the old `tobyglei/…` path (GitHub redirects it, and builds work); Netlify can't
+relink it from a Netlify user whose GitHub identity is only a collaborator on another personal account.

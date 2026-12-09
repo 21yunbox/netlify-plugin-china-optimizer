@@ -15,9 +15,9 @@ Internal notes for 21YunBox. Not shipped to npm (see `files` in `package.json`).
 ## Branches
 
 - `main` is **1.0.0** (tag `v1.0.0`): no lookup, links to /get-started. Publish this one now.
-- `next` is **1.1.0** plus the extension. Publish 1.1.0 only after the extension is public and 21app's
-  `/api/connect/v1/netlify/status` is live. Before publishing, set `EXTENSION_URL` in `src/messages.js`
-  to the address Netlify gives the published extension.
+- `next` is **1.1.0** plus the extension. Both conditions for publishing 1.1.0 are met (December 8,
+  2026): the extension is public (unlisted) at https://app.netlify.com/extensions/crggr55u-21yunbox-china-optimizer
+  (already in `EXTENSION_URL`) and 21app's `/api/connect/v1/netlify/status` is live.
 
 ## Test
 

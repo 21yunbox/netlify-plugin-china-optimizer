@@ -48,7 +48,7 @@ test('not started, npm 1.1.0: the extension first, the web form as the fallback 
   const item = s.itemFor({ surface: 'npm', lookup: ok({ status: 'none' }), siteId: SITE, host: HOST })
   assert.strictEqual(item.summary, 'Run this site in mainland China: install 21YunBox China Optimizer in your Netlify dashboard and select Get started.')
   assert.ok(item.text.includes(
-    'Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: <https://app.netlify.com/extensions/21yunbox-china-optimizer>  \n' +
+    'Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: <https://app.netlify.com/extensions/crggr55u-21yunbox-china-optimizer>  \n' +
     "Can't install extensions on your team? Get started on the web:  \n" +
     `<https://app.21cloudbox.com/connect/netlify/?project=${SITE}&origin=www.example-store.com>`,
   ))

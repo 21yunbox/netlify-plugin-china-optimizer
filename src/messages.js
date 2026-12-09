@@ -23,9 +23,10 @@ const link = (url) => `<${url}>`
 /** A line break inside a paragraph (Markdown hard break). */
 const BR = '  \n'
 
-// The extension in the Netlify dashboard. Netlify gives the final address when it's published
-// (self-published slugs get a random prefix): update this before releasing 1.1.0.
-const EXTENSION_URL = 'https://app.netlify.com/extensions/21yunbox-china-optimizer'
+// The extension in the Netlify dashboard: public (unlisted) since December 8, 2026. The crggr55u-
+// prefix is the slug Netlify gave the self-published extension and can't change; a partner listing
+// with a clean slug would mean updating this.
+const EXTENSION_URL = 'https://app.netlify.com/extensions/crggr55u-21yunbox-china-optimizer'
 
 const WEB_FORM_URL = 'https://app.21cloudbox.com/connect/netlify/'
 const FOLLOW_URL = 'https://app.21cloudbox.com/connect/'
