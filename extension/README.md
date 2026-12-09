@@ -63,9 +63,10 @@ Order from spec §11, steps 10–12:
    Public can't go back to private, and can't be deleted.
 5. Put the address Netlify gives into 21app's `CONNECT_NETLIFY_EXTENSION_URL` and into
    `../src/messages.js` (`EXTENSION_URL`) before npm 1.1.0: https://app.netlify.com/extensions/crggr55u-21yunbox-china-optimizer
-6. Optional: **Submit for listing in the extensions directory** (Manage → Visibility; Netlify reviews it).
-   For a partner badge or a clean slug, contact Netlify's technology partner program first.
-   Listed can't go back to unlisted.
+6. Directory listing: Netlify's docs ask partner extensions to contact the technology partner program
+   (https://www.netlify.com/partners/technology/) instead of using **Submit for listing** in the UI.
+   They set the logo (self-published extensions have no logo field) and can give a clean slug.
+   The logo files are in `../brand/` (non-transparent PNG, 640 and 1280 px). Listed can't go back to unlisted.
 
 The repository moved to `21yunbox/netlify-plugin-china-optimizer` on December 8, 2026. The Netlify
 GitHub App is installed on the 21yunbox account for this repository only, and the Netlify project
