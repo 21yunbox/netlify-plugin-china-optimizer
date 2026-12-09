@@ -15,7 +15,7 @@ Mainland China asks two things of a website: permission to operate there, which 
 
 ## Get started
 
-Get started in Netlify with the extension, or on the web if you can't install extensions: https://app.21cloudbox.com/connect/netlify/?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme
+Get started in Netlify with the extension, or on the web if you can't install extensions: [https://app.21cloudbox.com/connect/netlify/](https://app.21cloudbox.com/connect/netlify/?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme)
 
 What to expect: someone from our team gets back to you within 24 hours. The ICP filing needs a legal entity in mainland China, and we handle it with you; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
 

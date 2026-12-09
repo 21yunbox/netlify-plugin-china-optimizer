@@ -150,7 +150,8 @@ test('our own error marks the plugin as failed, never the build', async () => {
 })
 
 test('package.json matches copy-en.md B1b', () => {
-  assert.strictEqual(pkg.version, '1.1.0')
+  // B1b is the 1.1 copy; patch releases (1.1.1: README link text only) keep it.
+  assert.match(pkg.version, /^1\.1\.\d+$/)
   assert.strictEqual(
     pkg.description,
     'Shows your 21YunBox China Optimizer status in each Netlify deploy summary. We handle the ICP filing, and the 21YunBox Optimizer delivers your site.',
