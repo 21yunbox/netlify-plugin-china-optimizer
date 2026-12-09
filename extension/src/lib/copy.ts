@@ -20,7 +20,7 @@ export const FORM = {
   button: "Get started",
   goodToKnowTitle: "Good to know",
   goodToKnow: [
-    "A person from our team reviews your site and replies within 24 hours.",
+    "A person from our team reviews your site and replies within 24–48 hours.",
     "The ICP filing needs a legal entity in mainland China. We handle the filing with you.",
     "Plan for weeks, not days: the regulator alone has up to 20 working days once your documents are complete.",
     "If your site qualifies, you'll get a plan and a quote before anything starts. Your site keeps running on Netlify the whole time.",
@@ -49,7 +49,7 @@ export const STATUS = {
   // Main text. In the copy, origin and email are bold, and "contact us" is a link.
   mainText: {
     received:
-      "A person from our team will review {origin} and reply to {email} within 24 hours of your request, to help set up the ICP filing so the site can operate in mainland China.",
+      "A person from our team will review {origin} and reply to {email} within 24–48 hours of your request, to help set up the ICP filing so the site can operate in mainland China.",
     in_review: "Our compliance team is reviewing {origin}. We'll contact you at {email}.",
     contacted: "We've emailed {email} about the ICP filing and the Optimizer setup. Check your inbox.",
     setup: "We're working through the ICP filing and the Optimizer setup with your team.",
@@ -89,7 +89,7 @@ export const GUIDE = {
       body: "Open the project's {China Optimizer} screen, check the origin domain, enter a contact email and select {Get started}. It takes about a minute.",
     },
     {
-      title: "A person replies within 24 hours.",
+      title: "A person replies within 24–48 hours.",
       body: "We confirm by email right away, with a link to follow your progress in 21YunBox. No sign-up needed.",
     },
     {
@@ -111,7 +111,7 @@ export const GUIDE = {
   questions: "Questions?",
   // A5.3: after the first request the four steps collapse into one line
   collapsed:
-    "Get started per project. A person from our team replies within 24 hours, and once the ICP filing is in place and the Optimizer is set up, the site works normally in mainland China.",
+    "Get started per project. A person from our team replies within 24–48 hours, and once the ICP filing is in place and the Optimizer is set up, the site works normally in mainland China.",
   showSteps: "Show steps",
 } as const;
 

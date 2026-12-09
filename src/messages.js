@@ -40,7 +40,7 @@ const OVERLAY =
   'the slow, unstable or blocked resources over our compliant network.'
 
 const GOOD_TO_KNOW =
-  'Good to know: a person from our team replies within 24 hours. The ICP filing needs a legal entity ' +
+  'Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a legal entity ' +
   "in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote " +
   'before anything starts.'
 

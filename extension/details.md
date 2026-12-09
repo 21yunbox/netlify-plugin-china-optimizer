@@ -13,7 +13,7 @@ Run your Netlify sites in mainland China. Get started from each project, and fol
 
 **Two gates, one plan.** A website in mainland China needs an ICP filing to operate there, and in-country delivery to be fast and reliable. Speed and permission are linked: in-country delivery is what removes the border crossing, and in-country delivery is what needs the filing. We handle the ICP filing, and the 21YunBox Optimizer, an overlay on your existing Netlify site, keeps resources that already load well in China on their direct path and delivers only the slow, unstable or blocked ones over our compliant network.
 
-**What to expect.** A person from our team reviews each site and replies within 24 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If a site qualifies, you get a plan and a quote before anything starts.
+**What to expect.** A person from our team reviews each site and replies within 24–48 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If a site qualifies, you get a plan and a quote before anything starts.
 
 Select **Install** to get started. Team Owners can install extensions. A short Get started guide opens right after.
 

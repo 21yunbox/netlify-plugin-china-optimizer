@@ -17,7 +17,7 @@ Mainland China asks two things of a website: permission to operate there, which 
 
 Get started in Netlify with the extension, or on the web if you can't install extensions: [https://app.21cloudbox.com/connect/netlify/](https://app.21cloudbox.com/connect/netlify/?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme)
 
-What to expect: someone from our team gets back to you within 24 hours. The ICP filing needs a legal entity in mainland China, and we handle it with you; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
+What to expect: someone from our team gets back to you within 24–48 hours. The ICP filing needs a legal entity in mainland China, and we handle it with you; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
 
 ## What this package does
 
@@ -48,7 +48,7 @@ Using `@21yunbox/netlify-plugin-21yunbox-deploy-to-china-cdn`? This package repl
 | Status | What it means |
 |---|---|
 | Not started | Nothing started for this project yet. Open the item for the Get started link. |
-| Request received | We have your request. A person from our team will review it and reply within 24 hours. |
+| Request received | We have your request. A person from our team will review it and reply within 24–48 hours. |
 | In review | Our compliance team is reviewing your site. |
 | We've contacted you | Check your inbox for our email about the ICP filing and the Optimizer setup. |
 | ICP filing and setup in progress | We're working through both with your team. |

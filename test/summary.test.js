@@ -39,7 +39,7 @@ test('not started, extension installed (A6)', () => {
   assert.strictEqual(item.text, [
     m.OVERLAY,
     'To get started (origin domain and email, about a minute): open this project in Netlify, select China Optimizer, then Get started.',
-    "Good to know: a person from our team replies within 24 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
+    "Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
   ].join('\n\n'))
   assert.doesNotMatch(item.text, /https?:\/\//, 'the extension gives no external link for this')
 })
