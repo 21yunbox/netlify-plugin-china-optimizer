@@ -41,7 +41,7 @@ node preview/server.mjs   # every screen with sample data at http://localhost:88
 
 `npm run dev` / `dev:open` run the extension inside the Netlify app (needs a Netlify login).
 
-## Publish (Toby, Team Owner of 21YunBox's Netlify team)
+## Publish (Team Owner of 21YunBox's Netlify team)
 
 Order from spec §11, steps 10–12:
 
@@ -58,7 +58,7 @@ Order from spec §11, steps 10–12:
    - the two screenshots `details.md` uses live in `assets/` (Netlify's documented place; the SDK
      build copies it to `ui/assets/`): real Netlify screens from the December 8, 2026 private install,
      with no contact email in them. Retake them if the screens change.
-4. Switch to **public unlisted** (done December 8, 2026; Toby accepted Netlify's Developer Agreement).
+4. Switch to **public unlisted** (done December 8, 2026; the Team Owner accepted Netlify's Developer Agreement).
    From then on anyone with the link can install it, without Netlify's review.
    Public can't go back to private, and can't be deleted.
 5. Put the address Netlify gives into 21app's `CONNECT_NETLIFY_EXTENSION_URL` and into

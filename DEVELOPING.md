@@ -39,7 +39,7 @@ SITE_ID=<a project id> URL=https://www.example.com npx netlify-build --offline -
 `YB_CHINA_OPTIMIZER_API_URL` points the lookup at a local or staging 21app instead of
 `https://app.21cloudbox.com/api/connect/v1/netlify/status`. It's for testing only and not in the README.
 
-## Publish (Toby)
+## Publish (account owner)
 
 ```bash
 npm publish --otp=<code>
