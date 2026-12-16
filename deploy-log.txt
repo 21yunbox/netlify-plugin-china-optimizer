@@ -1,0 +1,144 @@
+Text export of a public Netlify deploy page, copied while signed out on December 16, 2026.
+The page itself needs JavaScript; this file has the same text.
+
+Page:    https://app.netlify.com/projects/yb-legacy-plugin-110-test/deploys/6b231ad1b3fb8d9317043625
+API:     https://api.netlify.com/api/v1/deploys/6b231ad1b3fb8d9317043625
+Branch:  netlify-test-old-plugin-1.1.1
+Commit:  583f1b76613731f465a7d68204d0a823f88d80cd (package.json pins the plugin at 1.1.1)
+Times:   UTC-7
+
+
+==== Deploy summary ====
+
+2 plugins ran successfully
+  crggr55u-21yunbox-china-optimizer-buildhooks
+  @21yunbox/netlify-plugin-21yunbox-deploy-to-china-cdn
+
+21YunBox China Optimizer
+Run this site in mainland China: open China Optimizer in this project and select Get started.
+  21YunBox China Optimizer is a fully managed service that gets this site working in mainland China while it stays on Netlify. Whatever makes a site fast in mainland China happens inside the country, and serving from inside the country is what needs the ICP filing. We run the filing with your company or partner there, and the Optimizer keeps what already loads well on its direct path and delivers only the slow, unstable or blocked resources over our compliant network.
+  To get started (origin domain and email, about a minute): open this project in Netlify, select China Optimizer, then Get started.
+  Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a company in mainland China (yours, or a Chinese distributor or partner you work with) and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.
+
+21YunBox build plugin: replaced
+This plugin has been replaced by 21YunBox China Optimizer. Please remove it.
+  This version no longer uploads anything, and your deploy is not affected.
+  To remove it: Project configuration > Developer settings > Build plugins, or
+  delete its [[plugins]] entry from netlify.toml.
+
+  To run this site in mainland China, get started with 21YunBox China
+  Optimizer, a fully managed service: 21YunBox delivers your Netlify site
+  from inside China and runs the ICP filing with your company or partner there:
+  https://www.netlify.com/integrations/21yunbox/china-optimizer/
+
+Build time: 9s. Total deploy time: 8s
+Build started at 4:12:18 PM and ended at 4:12:27 PM.
+
+
+==== Deploy log ====
+
+---- Initializing: Complete ----
+4:12:18 PM: build-image version: 68138673d9c15dfacf49b185c032f01630de8210 (noble-new-builds)
+4:12:18 PM: buildbot version: 49465e4d6ded047723ca4276184b651ed169e2e5
+4:12:18 PM: Building with cache
+4:12:18 PM: Starting to prepare the repo for build
+4:12:18 PM: Preparing Git Reference refs/heads/netlify-test-old-plugin-1.1.1
+4:12:20 PM: Installing dependencies
+4:12:20 PM: mise by @jdx – installing 1 tool
+4:12:20 PM: mise ⇢ python@3.14.3  6ms · already installed
+4:12:20 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 7ms
+4:12:20 PM: mise ~/.config/mise/config.toml tools: python@3.14.3
+4:12:20 PM: mise by @jdx – installing 1 tool
+4:12:20 PM: mise ⇢ ruby@3.4.13  5ms · already installed
+4:12:20 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 6ms
+4:12:20 PM: mise ~/.config/mise/config.toml tools: ruby@3.4.13
+4:12:20 PM: mise by @jdx – installing 1 tool
+4:12:20 PM: mise ⇢ go@1.26.2  3ms · already installed
+4:12:20 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 4ms
+4:12:20 PM: mise ~/.config/mise/config.toml tools: go@1.26.2
+4:12:20 PM: v24.24.0 is already installed.
+4:12:21 PM: Now using node v24.24.0 (npm v11.21.3)
+4:12:21 PM: Enabling Node.js Corepack
+4:12:21 PM: No npm workspaces detected
+4:12:21 PM: Installing npm packages using npm version 11.21.3
+4:12:21 PM: up to date in 325ms
+4:12:21 PM: npm packages installed
+4:12:21 PM: Successfully installed dependencies
+4:12:21 PM: Detected 0 framework(s)
+4:12:22 PM: Starting build script
+4:12:23 PM: Section completed: initializing
+
+---- Building: Complete ----
+4:12:24 PM: Netlify Build
+4:12:24 PM: ────────────────────────────────────────────────────────────────
+4:12:24 PM:
+4:12:24 PM: ❯ Version
+4:12:24 PM:   @netlify/build 37.11.0
+4:12:24 PM:
+4:12:24 PM: ❯ Flags
+4:12:24 PM:   accountId: 60cc13121007014fde4c9fd4
+4:12:24 PM:   baseRelDir: true
+4:12:24 PM:   buildId: 6b231ad1b3fb8d9317043623
+4:12:24 PM:   deployId: 6b231ad1b3fb8d9317043625
+4:12:24 PM:   serverDistDir: /tmp/server-6b231ad1b3fb8d9317043625
+4:12:24 PM:
+4:12:24 PM: ❯ Current directory
+4:12:24 PM:   /opt/build/repo
+4:12:24 PM:
+4:12:24 PM: ❯ Config file
+4:12:24 PM:   /opt/build/repo/netlify.toml
+4:12:24 PM:
+4:12:24 PM: ❯ Context
+4:12:24 PM:   production
+4:12:24 PM:
+4:12:24 PM: ❯ Installing extensions
+4:12:24 PM:    - crggr55u-21yunbox-china-optimizer
+4:12:25 PM:
+4:12:25 PM: ❯ Loading plugins
+4:12:25 PM:    - @21yunbox/netlify-plugin-21yunbox-deploy-to-china-cdn@1.1.1 from netlify.toml and package.json
+4:12:25 PM:
+4:12:25 PM: ❯ Loading extensions
+4:12:25 PM:    - crggr55u-21yunbox-china-optimizer
+4:12:26 PM:
+4:12:26 PM: build.command from netlify.toml
+4:12:26 PM: ────────────────────────────────────────────────────────────────
+4:12:26 PM:
+4:12:26 PM: $ echo 'Static test page, nothing to build'
+4:12:26 PM: Static test page, nothing to build
+4:12:26 PM:
+4:12:26 PM: (build.command completed in 7ms)
+4:12:26 PM:
+4:12:29 PM: (Netlify Build completed in 5.1s)
+4:12:30 PM: Section completed: building
+4:12:33 PM: Finished processing build request in 14.344s
+
+---- Deploying: Complete ----
+4:12:26 PM: Deploy site
+4:12:26 PM: ────────────────────────────────────────────────────────────────
+4:12:26 PM:
+4:12:26 PM: Starting to deploy site from 'public'
+4:12:26 PM: Calculating files to upload
+4:12:27 PM: 0 new file(s) to upload
+4:12:27 PM: 0 new function(s) to upload
+4:12:27 PM: Section completed: deploying
+4:12:29 PM: Finished waiting for live deploy in 2.04s
+4:12:29 PM: Site deploy was successfully initiated
+4:12:29 PM:
+4:12:29 PM: (Deploy site completed in 2.2s)
+
+---- Cleanup: Complete ----
+4:12:29 PM: Netlify Build Complete
+4:12:29 PM: ────────────────────────────────────────────────────────────────
+4:12:29 PM:
+4:12:30 PM: Caching artifacts
+4:12:32 PM: Uploading cache of size 36.3MB
+4:12:32 PM: Section completed: cleanup
+
+---- Post-processing: Complete ----
+4:12:27 PM: Starting post processing
+4:12:27 PM: Skipping form detection
+4:12:27 PM: Post processing - header rules
+4:12:27 PM: Post processing - redirect rules
+4:12:27 PM: Post processing done
+4:12:27 PM: Section completed: postprocessing
+4:12:28 PM: Site is live ✨
