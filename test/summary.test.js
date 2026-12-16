@@ -39,7 +39,7 @@ test('not started, extension installed (A6)', () => {
   assert.strictEqual(item.text, [
     m.OVERLAY,
     'To get started (origin domain and email, about a minute): open this project in Netlify, select China Optimizer, then Get started.',
-    "Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a legal entity in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
+    "Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a company in mainland China (yours, or a Chinese distributor or partner you work with) and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
   ].join('\n\n'))
   assert.doesNotMatch(item.text, /https?:\/\//, 'the extension gives no external link for this')
 })
@@ -98,14 +98,14 @@ test('no URL variable: "this site"; no SITE_ID: the web form link without a proj
   assert.strictEqual(s.webFormUrl({}), 'https://app.21cloudbox.com/connect/netlify/')
 })
 
-test('copy rules: no proxy, no apply/activate, no prices in anything we show', () => {
+test('copy rules: no proxy or overlay, no "legal entity", no apply/activate, no prices in anything we show', () => {
   const all = [
     s.itemFor({ surface: 'npm', lookup: ok({ status: 'none' }), siteId: SITE, host: HOST }),
     s.itemFor({ surface: 'extension', lookup: ok({ status: 'none' }), siteId: SITE, host: HOST }),
     ...s.KNOWN_STATUSES.map((status) => s.itemFor({ surface: 'npm', lookup: ok({ status, requested: '2026-12-07' }), siteId: SITE, host: HOST })),
     m.getStartedItem(),
   ].map((i) => `${i.summary}\n${i.text || ''}`).join('\n').toLowerCase()
-  for (const banned of ['proxy', 'activate', 'apply', 'hosting', ' cdn', '$']) assert.ok(!all.includes(banned), banned)
+  for (const banned of ['proxy', 'overlay', 'in front of', 'legal entity', 'activate', 'apply', 'hosting', ' cdn', '$']) assert.ok(!all.includes(banned), banned)
 })
 
 test('Markdown shape (Netlify renders the details as Markdown): URLs are <…> links, in-paragraph breaks are hard breaks', () => {

@@ -33,16 +33,16 @@ const FOLLOW_URL = 'https://app.21cloudbox.com/connect/'
 const CONTACT_URL = 'https://www.21cloudbox.com/contact.html'
 
 const OVERLAY =
-  '21YunBox China Optimizer helps you run this site in mainland China without leaving Netlify. ' +
-  'Whatever makes a site fast in mainland China happens inside the country, and serving from inside ' +
-  'the country is what needs the ICP filing. We handle the filing, and the 21YunBox Optimizer, an ' +
-  'overlay on your existing site, keeps what already loads well on its direct path and delivers only ' +
-  'the slow, unstable or blocked resources over our compliant network.'
+  '21YunBox China Optimizer is a fully managed service that gets this site working in mainland China ' +
+  'while it stays on Netlify. Whatever makes a site fast in mainland China happens inside the country, ' +
+  'and serving from inside the country is what needs the ICP filing. We run the filing with your ' +
+  'company or partner there, and the Optimizer keeps what already loads well on its direct path and ' +
+  'delivers only the slow, unstable or blocked resources over our compliant network.'
 
 const GOOD_TO_KNOW =
-  'Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a legal entity ' +
-  "in mainland China and takes weeks, not days. If this site qualifies, you'll get a plan and a quote " +
-  'before anything starts.'
+  'Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a company in ' +
+  'mainland China (yours, or a Chinese distributor or partner you work with) and takes weeks, not days. ' +
+  "If this site qualifies, you'll get a plan and a quote before anything starts."
 
 // Shown when our own code fails. The deploy itself already succeeded (onSuccess).
 const PLUGIN_ERROR = "21YunBox China Optimizer couldn't add its item to this deploy summary. Your deploy isn't affected."

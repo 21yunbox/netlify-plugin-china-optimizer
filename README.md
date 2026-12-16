@@ -11,13 +11,13 @@ Run your existing Netlify site in mainland China, and see where things stand in 
 Mainland China asks two things of a website: permission to operate there, which is an ICP filing, and delivery from inside the country, so it loads reliably. In-country delivery is the step the filing covers, so we handle both.
 
 - **ICP filing:** our compliance team handles it with you.
-- **21YunBox Optimizer:** an overlay on your Netlify site. Resources that already load well in China stay on their direct path. Only slow, unstable or blocked ones go over our compliant network.
+- **21YunBox Optimizer:** a fully managed service that delivers your Netlify site from inside China. Resources that already load well there stay on their direct path. Only slow, unstable or blocked ones go over our compliant network.
 
 ## Get started
 
 Get started in Netlify with the extension, or on the web if you can't install extensions: [https://app.21cloudbox.com/connect/netlify/](https://app.21cloudbox.com/connect/netlify/?utm_source=netlify&utm_medium=partner&utm_campaign=npm-readme)
 
-What to expect: someone from our team gets back to you within 24–48 hours. The ICP filing needs a legal entity in mainland China, and we handle it with you; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
+What to expect: someone from our team gets back to you within 24–48 hours. The ICP filing needs a company in mainland China, either yours or a Chinese distributor or partner you work with, and we run it with that company; budget a few weeks, since the regulator alone can take up to 20 working days once the paperwork is complete. If your site qualifies, you'll see a plan and a quote before any work starts. When the filing and the Optimizer setup are both done, your site works normally in mainland China.
 
 ## What this package does
 
