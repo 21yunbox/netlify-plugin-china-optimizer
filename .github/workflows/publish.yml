@@ -1,0 +1,58 @@
+# Publishes this package to npm when a version tag (v1.2.3) is pushed.
+#
+# npm trusts this repository and this file (npm trusted publishing): GitHub proves who it is with a
+# short-lived OIDC token, so there's no npm token stored anywhere. Renaming this file breaks that trust.
+# The tag must match the version in package.json, and the commit must be on main or next.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  id-token: write # only used to prove this run's identity to npm
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Check the npm version (trusted publishing needs 11.5.1 or later)
+        run: |
+          v="$(npm --version)"; echo "npm $v"
+          [ "$(printf '%s\n' 11.5.1 "$v" | sort -V | head -n1)" = "11.5.1" ]
+
+      - name: Check the tag matches package.json
+        run: |
+          want="v$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match package.json ($want)"; exit 1
+          fi
+
+      - name: Check the commit is on main or next
+        run: |
+          for b in main next; do
+            if git merge-base --is-ancestor "$GITHUB_SHA" "origin/$b"; then echo "On $b"; exit 0; fi
+          done
+          echo "::error::$GITHUB_SHA is not on main or next"; exit 1
+
+      - run: npm test
+
+      - run: npm publish --access public

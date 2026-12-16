@@ -39,10 +39,13 @@ SITE_ID=<a project id> URL=https://www.example.com npx netlify-build --offline -
 `YB_CHINA_OPTIMIZER_API_URL` points the lookup at a local or staging 21app instead of
 `https://app.21cloudbox.com/api/connect/v1/netlify/status`. It's for testing only and not in the README.
 
-## Publish (account owner)
+## Publish
 
-```bash
-npm publish --otp=<code>
-```
+1. Bump `version` in `package.json` and push the commit to `next`. That push also rebuilds the Netlify
+   extension, which goes live for everyone who installed it.
+2. Get the owner's OK on what changed, then push the tag: `git tag v1.2.3 && git push origin v1.2.3`.
 
-`publishConfig.access` is `public`, so the scoped package is published publicly.
+The tag runs `.github/workflows/publish.yml`: it checks that the tag matches `package.json` and that the
+commit is on `main` or `next`, runs the tests, and publishes. npm trusts this repository and that file name
+(npm trusted publishing, set up with `npm trust github`), so there's no npm token and no two-factor step.
+Anyone who can push a tag here can publish, so keep write access tight.
