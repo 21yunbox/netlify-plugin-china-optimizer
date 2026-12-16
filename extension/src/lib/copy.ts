@@ -11,7 +11,7 @@ export const PRIVACY_URL = "https://www.21cloudbox.com/assets/privacy-policy.pdf
 export const FORM = {
   cardTitle: "21YunBox China Optimizer",
   intro:
-    "Run this site in mainland China without leaving Netlify. China asks for two things: an ICP filing to operate there, and in-country delivery to be fast. We handle the ICP filing, and the 21YunBox Optimizer, an overlay on your existing site, delivers it inside China. What already loads well stays on its direct path, and only slow, unstable or blocked resources go over our compliant network. Serving from inside China is what makes it fast, and it's also what requires the ICP filing.",
+    "Run this site in mainland China without leaving Netlify. China asks for two things: an ICP filing to operate there, and in-country delivery to be fast. 21YunBox is a fully managed service: we run the ICP filing with your company or partner in China and deliver your site from inside the country. What already loads well stays on its direct path, and only slow, unstable or blocked resources go over our compliant network. Serving from inside China is what makes it fast, and it's also what requires the ICP filing.",
   originLabel: "Origin domain",
   originHelp: "The domain your visitors use today, like www.example.com.",
   emailLabel: "Contact email",
@@ -21,7 +21,7 @@ export const FORM = {
   goodToKnowTitle: "Good to know",
   goodToKnow: [
     "A person from our team reviews your site and replies within 24–48 hours.",
-    "The ICP filing needs a legal entity in mainland China. We handle the filing with you.",
+    "The ICP filing needs a company in mainland China: yours, or a Chinese distributor or partner you work with. We run the filing with that company.",
     "Plan for weeks, not days: the regulator alone has up to 20 working days once your documents are complete.",
     "If your site qualifies, you'll get a plan and a quote before anything starts. Your site keeps running on Netlify the whole time.",
   ],
@@ -68,7 +68,7 @@ export const STATUS = {
   } satisfies Record<Status, string>,
   secondLine: "We've emailed you a link to follow progress in 21YunBox.",
   nextStep:
-    "Plan for weeks, not days: the ICP filing needs a legal entity in mainland China, and the regulator alone has up to 20 working days once your documents are complete. If your site qualifies, you'll get a plan and a quote before anything starts. Your site keeps running on Netlify throughout.",
+    "Plan for weeks, not days: the ICP filing needs a company in mainland China (yours, or a Chinese distributor or partner you work with), and the regulator alone has up to 20 working days once your documents are complete. If your site qualifies, you'll get a plan and a quote before anything starts. Your site keeps running on Netlify throughout.",
   steps: [
     ["received", "Request received"],
     ["in_review", "In review"],
@@ -94,7 +94,7 @@ export const GUIDE = {
     },
     {
       title: "We plan it with you.",
-      body: "The ICP filing needs a legal entity in mainland China and takes weeks, not days. If your site qualifies, you get a plan and a quote before anything starts.",
+      body: "The ICP filing needs a company in mainland China (yours, or a Chinese distributor or partner you work with) and takes weeks, not days. If your site qualifies, you get a plan and a quote before anything starts.",
     },
     {
       title: "Then your site works in mainland China.",
