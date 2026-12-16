@@ -37,7 +37,7 @@ test('not started, extension installed (A6)', () => {
   assert.strictEqual(item.title, '21YunBox China Optimizer')
   assert.strictEqual(item.summary, 'Run this site in mainland China: open China Optimizer in this project and select Get started.')
   assert.strictEqual(item.text, [
-    m.OVERLAY,
+    m.ABOUT,
     'To get started (origin domain and email, about a minute): open this project in Netlify, select China Optimizer, then Get started.',
     "Good to know: a person from our team replies within 24–48 hours. The ICP filing needs a company in mainland China (yours, or a Chinese distributor or partner you work with) and takes weeks, not days. If this site qualifies, you'll get a plan and a quote before anything starts.",
   ].join('\n\n'))
@@ -52,7 +52,7 @@ test('not started, npm 1.1.0: the extension first, the web form as the fallback 
     "Can't install extensions on your team? Get started on the web:  \n" +
     `<https://app.21cloudbox.com/connect/netlify/?project=${SITE}&origin=www.example-store.com>`,
   ))
-  assert.ok(item.text.startsWith(m.OVERLAY))
+  assert.ok(item.text.startsWith(m.ABOUT))
   assert.ok(item.text.endsWith(m.GOOD_TO_KNOW))
 })
 

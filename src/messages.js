@@ -32,7 +32,7 @@ const WEB_FORM_URL = 'https://app.21cloudbox.com/connect/netlify/'
 const FOLLOW_URL = 'https://app.21cloudbox.com/connect/'
 const CONTACT_URL = 'https://www.21cloudbox.com/contact.html'
 
-const OVERLAY =
+const ABOUT =
   '21YunBox China Optimizer is a fully managed service that gets this site working in mainland China ' +
   'while it stays on Netlify. Whatever makes a site fast in mainland China happens inside the country, ' +
   'and serving from inside the country is what needs the ICP filing. We run the filing with your ' +
@@ -75,7 +75,7 @@ function getStartedItem() {
   return {
     title: TITLE,
     summary: 'Run this site in mainland China with 21YunBox China Optimizer.',
-    text: [OVERLAY, `Get started:${BR}${link(GET_STARTED_URL)}`, GOOD_TO_KNOW].join('\n\n'),
+    text: [ABOUT, `Get started:${BR}${link(GET_STARTED_URL)}`, GOOD_TO_KNOW].join('\n\n'),
   }
 }
 
@@ -86,7 +86,7 @@ module.exports = {
   WEB_FORM_URL,
   FOLLOW_URL,
   CONTACT_URL,
-  OVERLAY,
+  ABOUT,
   GOOD_TO_KNOW,
   PLUGIN_ERROR,
   SUMMARY,

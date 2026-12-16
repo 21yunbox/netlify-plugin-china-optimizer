@@ -52,7 +52,7 @@ function notStartedText(surface, { siteId, host }) {
       ? m.TO_GET_STARTED_EXTENSION
       : `Get started from your Netlify dashboard with the 21YunBox China Optimizer extension: ${m.link(m.EXTENSION_URL)}${m.BR}` +
         `Can't install extensions on your team? Get started on the web:${m.BR}${m.link(webFormUrl({ siteId, host }))}`
-  return [m.OVERLAY, toGetStarted, m.GOOD_TO_KNOW].join('\n\n')
+  return [m.ABOUT, toGetStarted, m.GOOD_TO_KNOW].join('\n\n')
 }
 
 function startedText({ status, requested, host }) {
